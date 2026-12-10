@@ -19,6 +19,7 @@
         openai.chatgpt
         openai.codex-audio
         jnoortheen.nix-ide
+        sainnhe.sonokai 
       ];
 
       userSettings = {
@@ -27,6 +28,7 @@
           120
         ];
         "workbench.editor.enablePreview" = false;
+        "workbench.colorTheme" = "Sonokai Andromeda";
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nil";
         "git.enableCommitSigning" = true;
