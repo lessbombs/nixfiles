@@ -10,6 +10,8 @@
     winetricks
     umu-launcher
     bbe
+    
+    gale
   ];
 
   programs.lutris = {
@@ -17,6 +19,11 @@
     defaultWinePackage = pkgs.proton-ge-bin;
     steamPackage = osConfig.programs.steam.package;
     protonPackages = [ pkgs.proton-ge-bin ];
+    runners = {
+      vita3k = {
+        package = pkgs.unstable.vita3k;
+      };
+    };
     winePackages = with pkgs; [
       wineWow64Packages.full
     ];
