@@ -103,6 +103,10 @@
       historyBehavior = "enableSuggestions";
     };
 
+    searchPlugins = {
+      webSearchKeywords.enable = false;
+    };
+
     panels = [
       { # Bottom bar
         location = "bottom";  
@@ -131,6 +135,9 @@
                 "applications:org.kde.dolphin.desktop"
                 # codium
               ];
+              appearance = {
+                indicateAudioStreams = false;
+              };
             };
           }
 
@@ -234,30 +241,36 @@
       general = {
         family = "M PLUS 1";
         pointSize = 10;
+        styleStrategy.noSubpixelAntialias = true;
       };
       fixedWidth = {
         family = "Hack";
         pointSize = 10;
+        styleStrategy.noSubpixelAntialias = true;
       };
       small = {
         family = "M PLUS U";
         pointSize = 8;
+        styleStrategy.noSubpixelAntialias = true;
       };
       toolbar = {
         family = "M PLUS U";
         pointSize = 10;
         weight = "demiBold";
+        styleStrategy.noSubpixelAntialias = true;
       };
       menu = {
         family = "M PLUS U";
         pointSize = 10;
         weight = "light";
+        styleStrategy.noSubpixelAntialias = true;
       };
       windowTitle = {
         family = "M PLUS U";
         pointSize = 10;
         weight = "bold";
         style = "italic";
+        styleStrategy.noSubpixelAntialias = true;
       };
     };
 
@@ -273,7 +286,11 @@
     
     configFile = {
       kdeglobals = {
-        General.AccentColor = myvars.accentColor;
+        General = {
+          XftHintStyle = "hintslight";
+          XftSubPixel="none";
+          AccentColor = myvars.accentColor;
+        };
         KDE.AnimationDurationFactor = 0.5;
       };
 
@@ -287,7 +304,21 @@
           screenedgeEnabled = false;
           shakecursorEnabled = false;
         };
-        TabBox.LayoutName = "compact";
+        TabBox = {
+          LayoutName = "compact";
+          HighlightWindows = false;
+        };
+      };
+
+      krunnerrc = {
+        Plugins = {
+          baloosearchEnabled = false;
+          browserhistoryEnabled = false;
+          browsertabsEnabled = false;
+          krunner_appstreamEnabled = false;
+          krunner_recentdocumentsEnabled = false;
+          krunner_webshortcutsEnabled = false;
+        };
       };
     };
   }; 
