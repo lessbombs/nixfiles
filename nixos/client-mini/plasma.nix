@@ -17,6 +17,9 @@
     };
   };
 
+  fonts.fontconfig.subpixel.rgba = "none";
+  fonts.fontconfig.subpixel.lcdfilter = "none";
+
   programs.partition-manager.enable = true;
 
   # todo: plasma isn't respecting i18n.nix -- fix should be written here or in home/client-full/plasma.nix
