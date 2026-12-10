@@ -13,6 +13,6 @@
     pkgs.my.azule
     pkgs.libimobiledevice
     pkgs.ifuse
-    inputs.iloader.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.unstable.iloader 
   ];
 }
