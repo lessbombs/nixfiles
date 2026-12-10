@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }:
 { 
-  home.packages = [
-    inputs.readest.packages.${pkgs.stdenv.hostPlatform.system}.default
+  home.packages = with pkgs; [
+    unstable.readest
   ];
 
   programs.calibre = {
