@@ -5,33 +5,21 @@
     let
       mylib = import ./lib { inherit inputs; };
       myvars = import ./vars {inherit (nixpkgs) lib; };
+      mkHost = hostname: extra: mylib.mkSys ({
+        inherit hostname mylib myvars;
+        system = "x86_64-linux";
+      } // extra);
     in {
       nixosConfigurations = {
 
-        worldlimit = mylib.mkSys {
-          hostname = "worldlimit";
-          system = "x86_64-linux";
-          inherit mylib myvars;
-        };
+        worldlimit = mkHost "worldlimit" {};
+        test-client = mkHost "test-client" {};
 
-        test-client = mylib.mkSys {
-          hostname = "test-client";
-          system = "x86_64-linux";
-          inherit mylib myvars;
-        };
         /*
-        verdantpaths = mylib.mkSys {
-          hostname = "verdantpaths";
-          system = "x86_64-linux";
-          inherit mylib myvars;
-        } 
-
-        citrinewoods = mylib.mkSys { 
-          hostname = "citrinewoods";
-          system = "x86_64-linux";
-          inherit mylib myvars;
-        };
+        verdantpaths = mkHost "verdantpaths" {};
+        citrinewoods = mkHost "citrinewoods" {};
         */
+
       };
 
       # todo: more elegant way of specifying formatter
