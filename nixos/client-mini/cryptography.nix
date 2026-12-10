@@ -45,8 +45,9 @@ in {
       PermitRootLogin = "prohibit-password";
 
       # Only allow SSH access with composite keys for now
-      HostKeyAlgorithms = "ssh-mldsa44-ed25519@openssh.com";
-      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519@openssh.com";
+      # 2026-10-31: "ssh-mldsa-ed25519@openssh.com" -> "ssh-mldsa-ed25519"
+      HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
     };
   };
 
