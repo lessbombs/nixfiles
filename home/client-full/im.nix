@@ -6,7 +6,7 @@
     package = (pkgs.unstable.discord.override {
       # no video playback w/ hardware accel on openasar for me
       # withOpenASAR = true;
-      withVencord = true;
+      # withVencord = true;
     });
   };
 
