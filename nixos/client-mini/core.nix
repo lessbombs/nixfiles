@@ -24,11 +24,18 @@
 
     # archive
     zip
+    unzipNLS
+    gzip
+    bzip2
     xz
     zstd
-    unzipNLS
     p7zip
     unrar
+
+    unstable.fishPlugins.pure
+    fishPlugins.done
+
+    warpinator
   ];
 
   # For a fresh 26.05 installation. On an existing machine, preserve the
