@@ -104,14 +104,47 @@
     systemd.enable = true;
     enableFishIntegration = true;
     enableBashIntegration = true;
-    # todo: ghostty settings
-    # todo: sonokai andromeda theming
-  };
-
-  programs.git = {
-    enable = true;
     settings = {
-      init.defaultBranch = "main";
+      font-family = "Hack";
+      font-size = 10;
+
+      window-height = 30;
+      window-width = 110;
+
+      background = "#2b2d3a";
+      foreground = "#e1e3e4";
+      selection-background = "#393e53";
+      selection-foreground = "#e1e3e4";
+      cursor-color = "#e1e3e4";
+      cursor-text = "#2b2d3a";
+      palette = [
+        "0=#181a1c"
+        "1=#fb617e"
+        "2=#9ed06c"
+        "3=#edc763"
+        "4=#6dcae8"
+        "5=#bb97ee"
+        "6=#f89860"
+        "7=#e1e3e4"
+        "8=#7e8294"
+        "9=#fb617e"
+        "10=#9ed06c"
+        "11=#edc763"
+        "12=#6dcae8"
+        "13=#bb97ee"
+        "14=#f89860"
+        "15=#e1e3e4"
+      ];
+
+      cursor-style = "block";
+      shell-integration-features = "no-cursor";
+
+      keybind = [
+        "page_up=scroll_page_lines:-1"
+        "page_down=scroll_page_lines:1"
+      ];
+
+      async-backend = "epoll";
     };
   };
 
