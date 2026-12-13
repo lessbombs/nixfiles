@@ -22,7 +22,7 @@ let
       sha256 = "sha256-jmhBRRgXSuB+NzokfWNiXM6/PHT4maB2Q+JuSNHtHJw=";
     };
 
-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+  appimageContents = appimageTools.extract { inherit pname version src; };
 
   desktopItem = makeDesktopItem {
     name = "tangent";
