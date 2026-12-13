@@ -4,8 +4,19 @@
 }:
 {
   home.packages = with pkgs; [
+    gcc
+    gdb
+    lldb
+
     nil
     nixfmt
+
+    rustc
+    # rust-analyzer
+    cargo 
+    rustfmt
+    clippy
+
     nerd-fonts.hack
   ];
 
@@ -16,11 +27,9 @@
     profiles.default = {
       extensions = with pkgs.vscode-marketplace-release; [
         activitywatch.aw-watcher-vscode
-        openai.chatgpt
-        openai.codex-audio
         jnoortheen.nix-ide
         sainnhe.sonokai 
-      ];
+      ] ++ [ pkgs.vscode-extensions.rust-lang.rust-analyzer ];
 
       userSettings = {
         "editor.rulers" = [
