@@ -2,7 +2,6 @@
 
 {
 boot = {
-    initrd.systemd.enable = true;
     plymouth = {
       enable = true;
       theme = "breeze";
@@ -11,7 +10,6 @@ boot = {
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"
