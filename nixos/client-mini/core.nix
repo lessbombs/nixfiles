@@ -17,6 +17,15 @@
 
   services.udisks2.enable = true;
 
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+    openssl
+    curl
+    icu
+  ];
+
   environment.systemPackages = with pkgs; [
     git
     vim
