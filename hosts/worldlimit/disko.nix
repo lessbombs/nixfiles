@@ -5,7 +5,8 @@ let
     "noatime"
     "discard=async"
   ];
-in {
+in
+{
   disko.devices.disk.main = {
     type = "disk";
     # prefer a stable /dev/disk/by-id path before running disko
@@ -24,10 +25,10 @@ in {
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot";
-            mountOptions = [ 
+            mountOptions = [
               "fmask=0177"
               "dmask=0077"
-              "noexec,nosuid,nodev"  # Security: no execution, ignore setuid, no device nodes 
+              "noexec,nosuid,nodev" # Security: no execution, ignore setuid, no device nodes
             ];
           };
         };
@@ -41,7 +42,7 @@ in {
               allowDiscards = true;
               bypassWorkqueues = true;
             };
-            
+
             initrdUnlock = true;
 
             content = {
@@ -55,7 +56,7 @@ in {
 
               subvolumes = {
                 "@snapshots" = { };
-                "@" = { 
+                "@" = {
                   mountpoint = "/";
                   mountOptions = commonMountOptions;
                 };

@@ -1,7 +1,8 @@
 { myvars, config, ... }:
 let
   home = config.home.homeDirectory;
-in { 
+in
+{
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
@@ -27,8 +28,7 @@ in {
             signingKey = "~/.ssh/${myvars.name}/signing.pub";
           };
           gpg.ssh.allowedSignersFile = "~/.ssh/${myvars.name}/allowed_signers";
-          core.sshCommand =
-            "ssh -i ${home}/.ssh/${myvars.name}/auth -o IdentitiesOnly=yes";
+          core.sshCommand = "ssh -i ${home}/.ssh/${myvars.name}/auth -o IdentitiesOnly=yes";
         };
       }
       # work git config is written in the private repo; looks a lot like above

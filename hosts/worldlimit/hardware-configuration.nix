@@ -1,4 +1,10 @@
-{ config, lib, modulesPath, inputs, ... }:
+{
+  config,
+  lib,
+  modulesPath,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -6,16 +12,20 @@
     inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series1
   ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "usb_storage" ];
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "thunderbolt"
+    "nvme"
+    "usb_storage"
+  ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel= {
+  hardware.cpu.intel = {
     npu.enable = true;
-    updateMicrocode = lib.mkDefault 
-      config.hardware.enableRedistributableFirmware;
+    updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   };
 
   hardware.bluetooth.enable = true;

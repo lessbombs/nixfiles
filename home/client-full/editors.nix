@@ -13,7 +13,7 @@
 
     rustc
     # rust-analyzer
-    cargo 
+    cargo
     rustfmt
     clippy
 
@@ -25,11 +25,14 @@
     mutableExtensionsDir = false;
 
     profiles.default = {
-      extensions = with pkgs.vscode-marketplace-release; [
-        activitywatch.aw-watcher-vscode
-        jnoortheen.nix-ide
-        sainnhe.sonokai 
-      ] ++ [ pkgs.vscode-extensions.rust-lang.rust-analyzer ];
+      extensions =
+        with pkgs.vscode-marketplace-release;
+        [
+          activitywatch.aw-watcher-vscode
+          jnoortheen.nix-ide
+          sainnhe.sonokai
+        ]
+        ++ [ pkgs.vscode-extensions.rust-lang.rust-analyzer ];
 
       userSettings = {
         "editor.rulers" = [
@@ -57,6 +60,4 @@
       };
     };
   };
-
-  # helix
 }

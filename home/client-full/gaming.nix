@@ -10,7 +10,7 @@
     winetricks
     umu-launcher
     bbe
-    
+
     gale
   ];
 

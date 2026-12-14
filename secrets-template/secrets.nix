@@ -2,7 +2,8 @@ let
   worldlimit = "";
   # verdantpaths = "";
   # citrinewoods = "";
-in {
+in
+{
   # "secrets/password.age".publicKeys = [ worldlimit ];
   "secrets/anki-sync.age".publicKeys = [ worldlimit ];
 }

@@ -1,8 +1,8 @@
-{myvars, pkgs, ...}:
+{ myvars, pkgs, ... }:
 
 {
   home.packages = with pkgs; [ my.tangent ];
-  
+
   programs = {
 
     anki = {
@@ -18,7 +18,5 @@
       enable = true;
       package = pkgs.unstable.obsidian;
     };
-
   };
-
 }

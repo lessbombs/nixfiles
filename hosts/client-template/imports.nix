@@ -1,4 +1,4 @@
-{mylib, myvars, ... }:
+{ mylib, myvars, ... }:
 
 {
   imports = [ ]

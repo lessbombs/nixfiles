@@ -1,18 +1,22 @@
 { pkgs, ... }:
 
-{ # todo: reorganize/rename; packages.nix is undescriptive. essential home utils can go under core.nix
-  home.packages = with pkgs; [
-    ripgrep
-    fd
-    jq
-    tree
-    
-    helium
+{
+  # todo: reorganize/rename; packages.nix is undescriptive. essential home utils can go under core.nix
+  home.packages =
+    with pkgs;
+    [
+      ripgrep
+      fd
+      jq
+      tree
 
-    showmethekey
+      helium
 
-    # audio stuff
-    spek
-    ffmpeg
-  ] ++ [  ];
+      showmethekey
+
+      # audio stuff
+      spek
+      ffmpeg
+    ]
+    ++ [ ];
 }

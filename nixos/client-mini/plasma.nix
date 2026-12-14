@@ -1,15 +1,16 @@
 # see also ../../home/client-full/plasma.nix
-
-{pkgs, myvars, ... }:
+{ pkgs, myvars, ... }:
 {
 
   services = {
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager = {
       enable = true;
-      /*settings = {
-        Wallpaper.Image = "filepath";
-      }; */
+      /*
+        settings = {
+          Wallpaper.Image = "filepath";
+        };
+      */
     };
     displayManager.autoLogin = {
       enable = true;
@@ -21,8 +22,6 @@
   fonts.fontconfig.subpixel.lcdfilter = "none";
 
   programs.partition-manager.enable = true;
-
-  # todo: plasma isn't respecting i18n.nix -- fix should be written here or in home/client-full/plasma.nix
 
   # unlock login + kde wallet with luks password
   systemd.services.plasmalogin.serviceConfig.KeyringMode = "inherit";

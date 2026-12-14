@@ -2,7 +2,8 @@
 { pkgs, myvars, ... }:
 let
   iccProfile = ./BOE0CB4.icm;
-in {
+in
+{
   # Set the kernel's per-device wake policy at boot and on hotplug/rebind.
   # These settings apply with the lid both open and closed. Match the platform
   # devices (not their ACPI companions) that actually expose power/wakeup.

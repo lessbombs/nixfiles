@@ -1,7 +1,8 @@
 {
   description = "LESS BOMBS' extremely confidential flake (no peeking!!)";
 
-  outputs = { public, agenix, ... }:
+  outputs =
+    { public, agenix, ... }:
     let
       baseModules = [
         agenix.nixosModules.default
@@ -16,22 +17,22 @@
       privateModules = {
         worldlimit = [ ./modules/client-full.nix ];
       };
-    in {
-      nixosConfigurations =
-        builtins.mapAttrs
-          (hostname: hostModules:
-            public.nixosConfigurations.${hostname}.extendModules {
-              modules = baseModules ++ hostModules;
-            })
-          privateModules;
-  };
+    in
+    {
+      nixosConfigurations = builtins.mapAttrs (
+        hostname: hostModules:
+        public.nixosConfigurations.${hostname}.extendModules {
+          modules = baseModules ++ hostModules;
+        }
+      ) privateModules;
+    };
 
   inputs = {
     public.url = "github:lessbombs/nixfiles";
 
     nixpkgs.follows = "public/nixpkgs";
     home-manager.follows = "public/home-manager";
-    
+
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,4 +1,8 @@
-{ pkgs, lib, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   security.pki.caCertificateBlacklist = [
@@ -10,7 +14,11 @@
 
   nix = {
     settings = {
-      experimental-features = [ "nix-command" "flakes" "flake-self-attrs" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+        "flake-self-attrs"
+      ];
       auto-optimise-store = true;
       connect-timeout = 5;
       fallback = true;
@@ -34,7 +42,8 @@
   nixpkgs = {
     config.allowUnfree = true;
 
-    overlays = [ # todo: maybe we shouldn't dump our overlays here
+    overlays = [
+      # todo: maybe we shouldn't dump our overlays here
       (final: prev: {
         unstable = import inputs.nixpkgs-unstable {
           system = prev.stdenv.hostPlatform.system;
@@ -45,9 +54,10 @@
           nixpkgs-review
           nix-eval-jobs
           nix-fast-build
-          colmena;
+          colmena
+          ;
       })
-      inputs.helium.overlays.default 
+      inputs.helium.overlays.default
       inputs.nix-vscode-extensions.overlays.default
     ];
   };

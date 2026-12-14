@@ -1,4 +1,9 @@
-{ inputs, mylib, myvars, ... }:
+{
+  inputs,
+  mylib,
+  myvars,
+  ...
+}:
 
 {
   imports = [ inputs.home-manager.nixosModules.home-manager ];

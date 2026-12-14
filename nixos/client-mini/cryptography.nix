@@ -3,7 +3,8 @@
 
 let
   identityPath = "/var/lib/agenix/age_host_mlkem768x25519_key";
-in {
+in
+{
   environment.systemPackages = with pkgs; [ age ];
 
   system.activationScripts.generateAgeIdentity = {
@@ -50,6 +51,5 @@ in {
       PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
     };
   };
-
 
 }

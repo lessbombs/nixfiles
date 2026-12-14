@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-boot = {
+  boot = {
     plymouth = {
       enable = true;
       theme = "breeze";

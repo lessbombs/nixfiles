@@ -111,6 +111,7 @@
       window-height = 30;
       window-width = 110;
 
+      # todo: move these to myvars
       background = "#2b2d3a";
       foreground = "#e1e3e4";
       selection-background = "#393e53";

@@ -1,29 +1,36 @@
 {
   description = "NixOS for the systems of LESS BOMBS!";
 
-  outputs = inputs@{ nixpkgs, ... }:
+  outputs =
+    inputs@{ nixpkgs, ... }:
     let
       mylib = import ./lib { inherit inputs; };
-      myvars = import ./vars {inherit (nixpkgs) lib; };
-      mkHost = hostname: extra: mylib.mkSys ({
-        inherit hostname mylib myvars;
-        system = "x86_64-linux";
-      } // extra);
-    in {
+      myvars = import ./vars { inherit (nixpkgs) lib; };
+      mkHost =
+        hostname: extra:
+        mylib.mkSys (
+          {
+            inherit hostname mylib myvars;
+            system = "x86_64-linux";
+          }
+          // extra
+        );
+    in
+    {
       nixosConfigurations = {
 
-        worldlimit = mkHost "worldlimit" {};
-        test-client = mkHost "test-client" {};
+        worldlimit = mkHost "worldlimit" { };
+        test-client = mkHost "test-client" { };
 
         /*
-        verdantpaths = mkHost "verdantpaths" {};
-        citrinewoods = mkHost "citrinewoods" {};
+          verdantpaths = mkHost "verdantpaths" {};
+          citrinewoods = mkHost "citrinewoods" {};
         */
 
       };
 
       # todo: more elegant way of specifying formatter
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree; 
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
     };
 
   inputs = {
@@ -58,16 +65,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helium = { # todo: replace
+    # todo: replace
+    helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    /*
-    iloader = {
-      url = "github:nab138/iloader";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    */
   };
 }

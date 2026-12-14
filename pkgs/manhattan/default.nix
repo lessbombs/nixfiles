@@ -14,7 +14,6 @@ stdenvNoCC.mkDerivation {
     runHook postInstall
   '';
 
-
   meta = {
     description = "BreezeDark but purple";
     homepage = "https://github.com/KDE/breeze/tree/master/colors";

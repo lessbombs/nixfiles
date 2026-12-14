@@ -1,11 +1,22 @@
-{ lib, modulesPath, myvars, ... }:
+{
+  lib,
+  modulesPath,
+  myvars,
+  ...
+}:
 
 {
-  imports = [ 
-      (modulesPath + "/profiles/qemu-guest.nix")
+  imports = [
+    (modulesPath + "/profiles/qemu-guest.nix")
   ];
 
-  boot.initrd.availableKernelModules = [ "ahci" "virtio_pci" "xhci_pci" "sr_mod" "virtio_blk" ];
+  boot.initrd.availableKernelModules = [
+    "ahci"
+    "virtio_pci"
+    "xhci_pci"
+    "sr_mod"
+    "virtio_blk"
+  ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
@@ -15,6 +26,9 @@
   fileSystems."/home/${myvars.name}/share" = {
     device = "share";
     fsType = "virtiofs";
-    options = [ "defaults" "nofail" ];
+    options = [
+      "defaults"
+      "nofail"
+    ];
   };
 }

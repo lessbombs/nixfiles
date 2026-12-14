@@ -1,14 +1,13 @@
 { config, pkgs, ... }:
-# todo: package v0.14.3b activitywatch and v0.4.0 awatcher
 {
   services.activitywatch = {
     enable = true;
     package = pkgs.unstable.aw-server-rust;
 
     watchers = {
-      awatcher = { 
+      awatcher = {
         package = pkgs.unstable.awatcher;
-        
+
         settingsFilename = "config.toml";
         settings.awatcher.filters = [
           {

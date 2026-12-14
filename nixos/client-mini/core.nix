@@ -10,7 +10,7 @@
     efi.canTouchEfiVariables = true;
     timeout = 1;
   };
-  
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   services.flatpak.enable = true;

@@ -19,10 +19,10 @@
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot";
-            mountOptions = [ 
+            mountOptions = [
               "fmask=0177"
               "dmask=0077"
-              "noexec,nosuid,nodev"  # Security: no execution, ignore setuid, no device nodes 
+              "noexec,nosuid,nodev" # Security: no execution, ignore setuid, no device nodes
             ];
           };
         };
@@ -42,8 +42,9 @@
               extraArgs = [ "-f" ]; # Override existing partition
               # Subvolumes must set a mountpoint in order to be mounted,
               # unless their parent is mounted
-              subvolumes = { # cachyos subvols + @nix
-                "@" = { 
+              subvolumes = {
+                # cachyos subvols + @nix
+                "@" = {
                   mountpoint = "/";
                   mountOptions = [
                     "compress-force=zstd:1"
@@ -52,44 +53,44 @@
                 };
                 "@home" = {
                   mountpoint = "/home";
-                  mountOptions = [ 
+                  mountOptions = [
                     "compress-force=zstd:1"
-                    "noatime" 
+                    "noatime"
                   ];
                 };
                 "@root" = {
                   mountpoint = "/root";
-                  mountOptions = [ 
+                  mountOptions = [
                     "compress-force=zstd:1"
-                    "noatime" 
+                    "noatime"
                   ];
                 };
                 "@srv" = {
                   mountpoint = "/srv";
-                  mountOptions = [ 
+                  mountOptions = [
                     "compress-force=zstd:1"
-                    "noatime" 
+                    "noatime"
                   ];
                 };
                 "@cache" = {
                   mountpoint = "/var/cache";
-                  mountOptions = [ 
+                  mountOptions = [
                     "compress-force=zstd:1"
-                    "noatime" 
+                    "noatime"
                   ];
                 };
                 "@tmp" = {
                   mountpoint = "/var/tmp";
-                  mountOptions = [ 
+                  mountOptions = [
                     "compress-force=zstd:1"
-                    "noatime" 
+                    "noatime"
                   ];
                 };
                 "@log" = {
                   mountpoint = "/var/log";
-                  mountOptions = [ 
+                  mountOptions = [
                     "compress-force=zstd:1"
-                    "noatime" 
+                    "noatime"
                   ];
                 };
                 "@nix" = {

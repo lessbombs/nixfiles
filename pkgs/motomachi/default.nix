@@ -1,11 +1,12 @@
-{ # todo: fix this
+# todo: fix this
+{
   lib,
   stdenvNoCC,
   fetchgit,
   fetchFromGitHub,
   fontforge,
   installFonts,
-  inter
+  inter,
 }:
 
 let
@@ -18,9 +19,12 @@ let
   };
 
   # we need extras/ from the inter .zip for static fonts
-  interStatic = inter.overrideAttrs (_: { postPatch = ""; } );
+  interStatic = inter.overrideAttrs (_: {
+    postPatch = "";
+  });
 
-in stdenvNoCC.mkDerivation {
+in
+stdenvNoCC.mkDerivation {
   pname = "motomachi-patched";
   version = "2026-04-08";
 
@@ -35,7 +39,10 @@ in stdenvNoCC.mkDerivation {
 
   patches = [ ./motomachi.patch ];
 
-  nativeBuildInputs = [ fontforge installFonts ];
+  nativeBuildInputs = [
+    fontforge
+    installFonts
+  ];
 
   # timestamp from relevant MPLUS1 commit
   SOURCE_DATE_EPOCH = "1775637780";

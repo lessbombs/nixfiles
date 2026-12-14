@@ -1,4 +1,9 @@
-{ inputs, pkgs, myvars, ... }:
+{
+  inputs,
+  pkgs,
+  myvars,
+  ...
+}:
 
 {
   imports = [
@@ -32,7 +37,10 @@
     powerdevil = rec {
       AC = {
         autoSuspend.action = "nothing";
-        dimDisplay = { enable = true; idleTimeout = 60; };
+        dimDisplay = {
+          enable = true;
+          idleTimeout = 60;
+        };
         turnOffDisplay.idleTimeout = 120;
         powerButtonAction = "sleep";
       };
@@ -98,7 +106,11 @@
     };
 
     krunner = {
-      shortcuts.launch = [ "Meta" "Search" "Alt+Space" ];
+      shortcuts.launch = [
+        "Meta"
+        "Search"
+        "Alt+Space"
+      ];
       position = "center";
       historyBehavior = "enableSuggestions";
     };
@@ -108,8 +120,9 @@
     };
 
     panels = [
-      { # Bottom bar
-        location = "bottom";  
+      {
+        # Bottom bar
+        location = "bottom";
         floating = false;
         height = 40;
         opacity = "adaptive";
@@ -178,7 +191,7 @@
                 italic = true;
                 size = 9;
               };
-            }; 
+            };
           }
 
           {
@@ -192,7 +205,8 @@
         ];
       }
 
-      { # Right panel
+      {
+        # Right panel
         location = "right";
         height = 225;
         lengthMode = "fit";
@@ -205,10 +219,10 @@
 
           {
             systemMonitor = {
-              title = "〜<i>Menschlichkeit,<br>Mündigkeit</i>〜"; 
+              title = "〜<i>Menschlichkeit,<br>Mündigkeit</i>〜";
               showTitle = true;
               # DON'T SET: causes a painful plasmashell restart on every boot
-              # showLegend = true; 
+              # showLegend = true;
               displayStyle = "org.kde.ksysguard.linechart";
               sensors = [
                 {
@@ -219,7 +233,8 @@
               ];
 
               settings = {
-                "org.kde.ksysguard.linechart/General" = { # not respected
+                # not respected
+                "org.kde.ksysguard.linechart/General" = {
                   lineChartFillOpacity = 50;
                   historyAmount = 120;
                   rangeAutoY = false;
@@ -236,7 +251,7 @@
         ];
       }
     ];
-    
+
     fonts = {
       general = {
         family = "M PLUS 1";
@@ -283,12 +298,12 @@
         size = 24;
       };
     };
-    
+
     configFile = {
       kdeglobals = {
         General = {
           XftHintStyle = "hintslight";
-          XftSubPixel="none";
+          XftSubPixel = "none";
           AccentColor = myvars.accentColor;
         };
         KDE.AnimationDurationFactor = 0.5;
@@ -321,5 +336,5 @@
         };
       };
     };
-  }; 
+  };
 }
