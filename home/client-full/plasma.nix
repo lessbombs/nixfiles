@@ -323,6 +323,7 @@
           LayoutName = "compact";
           HighlightWindows = false;
         };
+        Wayland.InputMethod = "/run/current-system/sw/share/applications/fcitx5-wayland-launcher.desktop";
       };
 
       krunnerrc = {
